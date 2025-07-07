@@ -1,51 +1,73 @@
-import {Footer, Layout, Navbar} from 'nextra-theme-docs'
-import {Banner, Head} from 'nextra/components'
-import {getPageMap} from 'nextra/page-map'
+import { Footer, Layout, Navbar } from 'nextra-theme-docs'
+import { Banner, Head } from 'nextra/components'
+import { getPageMap } from 'nextra/page-map'
 import 'nextra-theme-docs/style.css'
-import Link from "next/link";
 
 export const metadata = {
-    // Define your metadata here
-    // For more information on metadata API, see: https://nextjs.org/docs/app/building-your-application/optimizing/metadata
+	// Define your metadata here
+	// For more information on metadata API, see: https://nextjs.org/docs/app/building-your-application/optimizing/metadata
 }
 
-const banner = <Banner storageKey="some-key">This template was created with 🩸 and 💦 by <Link href="https://github.com/phucbm">PHUCBM</Link> 🐧</Banner>
 const navbar = (
-    <Navbar
-        logo={<img src="/images/general/logo.svg" alt="Logo" width={100} height={20}/>}
-        // ... Your additional navbar options
-    />
+	<Navbar
+		logo={<span>eacc.quest</span>}
+		logoLink='/'
+		projectLink='https://github.com/baranbbr/eacc-quest'
+		chatLink='https://x.com/eacc_quest'
+		chatIcon={
+			<svg
+				width='23'
+				height='23.51'
+				viewBox='0 0 1200 1227'
+				fill='none'
+				xmlns='http://www.w3.org/2000/svg'>
+				<path
+					d='M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z'
+					fill='white'
+				/>
+			</svg>
+		}
+		// ... Your additional navbar options
+	/>
 )
-const footer = <Footer>MIT {new Date().getFullYear()} © Nextra.</Footer>
+const footer = (
+	<Footer>
+		eacc.quest is built by the community, for humanity.
+		<br />
+		MIT License — {new Date().getFullYear()}
+	</Footer>
+)
 
-export default async function RootLayout({children}) {
-    return (
-        <html
-            // Not required, but good for SEO
-            lang="en"
-            // Required to be set
-            dir="ltr"
-            // Suggested by `next-themes` package https://github.com/pacocoursey/next-themes#with-app
-            suppressHydrationWarning
-        >
-        <Head
-            // ... Your additional head options
-        >
-            <link rel="shortcut icon" href="/images/general/icon.svg"/>
-            {/* Your additional tags should be passed as `children` of `<Head>` element */}
-        </Head>
-        <body>
-        <Layout
-            banner={banner}
-            navbar={navbar}
-            pageMap={await getPageMap()}
-            docsRepositoryBase="https://github.com/phucbm/nextra-docs-starter/tree/main"
-            footer={footer}
-            // ... Your additional layout options
-        >
-            {children}
-        </Layout>
-        </body>
-        </html>
-    )
+export default async function RootLayout({ children }) {
+	return (
+		<html
+			// Not required, but good for SEO
+			lang='en'
+			// Required to be set
+			dir='ltr'
+			// Suggested by `next-themes` package https://github.com/pacocoursey/next-themes#with-app
+			suppressHydrationWarning>
+			<Head
+			// ... Your additional head options
+			>
+				<title>eacc.quest</title>
+				<meta
+					name='description'
+					content='eacc.quest is built by the community, for humanity.'
+				/>
+				{/* Your additional tags should be passed as `children` of `<Head>` element */}
+			</Head>
+			<body>
+				<Layout
+					navbar={navbar}
+					pageMap={await getPageMap()}
+					docsRepositoryBase='https://github.com/baranbbr/eacc-quest'
+					footer={footer}
+					// ... Your additional layout options
+				>
+					{children}
+				</Layout>
+			</body>
+		</html>
+	)
 }
