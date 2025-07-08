@@ -61,10 +61,8 @@ export default async function RootLayout({ children }) {
 				<Layout
 					navbar={navbar}
 					pageMap={await getPageMap()}
-					docsRepositoryBase='https://github.com/baranbbr/eacc-quest'
-					footer={footer}
-					// ... Your additional layout options
-				>
+					docsRepositoryBase='https://github.com/baranbbr/eacc-quest/tree/main'
+					footer={footer}>
 					{children}
 				</Layout>
 			</body>
