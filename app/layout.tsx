@@ -32,9 +32,20 @@ const navbar = (
 )
 const footer = (
 	<Footer>
-		eacc.quest is built by the community, for humanity.
-		<br />
-		MIT License — {new Date().getFullYear()}
+		<div>
+			<p>eacc.quest is built by the community, for humanity.</p>
+			<p>
+				To support our publishing, please consider donating at{' '}
+				<a
+					style={{ textDecoration: 'underline', color: '#40DCA5' }}
+					href='https://www.buymeacoffee.com/eacc.quest'
+					target='_blank'>
+					BuyMeACoffee
+				</a>
+				.
+			</p>
+			<p>MIT License — {new Date().getFullYear()}</p>
+		</div>
 	</Footer>
 )
 
@@ -54,6 +65,12 @@ export default async function RootLayout({ children }) {
 				<meta
 					name='description'
 					content='eacc.quest is built by the community, for humanity.'
+				/>
+				<link
+					rel='alternate'
+					type='application/rss+xml'
+					title='eacc.quest RSS Feed'
+					href='/rss'
 				/>
 				{/* Your additional tags should be passed as `children` of `<Head>` element */}
 			</Head>
